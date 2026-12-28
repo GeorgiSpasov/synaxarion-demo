@@ -62,14 +62,15 @@
       const all = Array.from({ length: new Date(Date.UTC(own, month + 1, 0)).getUTCDate() }, (_, i) => {
         const at = time + i * DAY;
         const day = SYN.dayAt(at);
-        return { ...day, at, number: String(i + 1), weekday: (new Date(at).getUTCDay() + 6) % 7, names: namesOn(day) };
+        return { ...day, at, eat: SYN.fastKind(at), departed: SYN.departed(at), number: String(i + 1), weekday: (new Date(at).getUTCDay() + 6) % 7, names: namesOn(day) };
       });
       // the number of the day is a way to its page
       const numberOf = ({ number, church, old }) => {
         const text = [number, old ? el("small", {}, SYN.dayName(church, true)) : null];
         return church in days ? el("a", { class: "date", href: `#dnes/${church}`, "aria-label": `${number} ${name}, към страницата на деня` }, text) : el("span", { class: "date" }, text);
       };
-      const classOf = ({ at, weekday, fasts: some, names }) => [some.length && "in-fast", at === today && "today", (weekday === 6 || names.some(({ great }) => great)) && "red"].filter(Boolean).join(" ");
+      const classOf = ({ at, weekday, eat, names }) => [eat && `eat-${eat}`, at === today && "today", (weekday === 6 || names.some(({ great }) => great)) && "red"].filter(Boolean).join(" ");
+      const wordOf = ({ eat, departed }) => (eat || departed ? el("span", { class: "eat-word own" }, departed ? el("b", {}, "Задушница") : null, departed && eat ? ", " : null, eat ? { strict: "строг пост", oil: "с олио", fish: "риба", milk: "млечна храна", none: "без храна" }[eat] : null) : null);
       grid.replaceChildren(
         ...all.map((day, i) => {
           const { names, church, weekday } = day;
@@ -79,17 +80,19 @@
             { class: `month-day ${classOf(day)}`, style: i ? null : { "grid-column-start": weekday + 1 } },
             numberOf(day),
             el("span", { class: "in-day" }, names.slice(0, most).map(entry), names.length > most ? el("a", { class: "own", href: `#dnes/${church}` }, `и още ${names.length - most}`) : null),
+            wordOf(day),
             el("span", { class: "dots", "aria-hidden": "true" }, names.slice(0, 3).map(({ great }) => el("i", { class: great ? "great" : "" }))),
           );
         }),
       );
-      list.replaceChildren(...all.filter(({ names }) => names.length).map((day) => el("li", { class: classOf(day) }, numberOf(day), el("span", { class: "in-day" }, day.names.map(entry)))));
+      list.replaceChildren(...all.filter(({ names, departed }) => names.length || departed).map((day) => el("li", { class: classOf(day) }, numberOf(day), el("span", { class: "in-day" }, day.names.map(entry), wordOf(day)))));
 
       const some = [...new Set(all.flatMap(({ fasts: here }) => here))];
       legend.replaceChildren(
         el("li", {}, sign("g"), "Господски празник"),
         el("li", {}, sign("b"), "Богородичен празник"),
-        ...some.map((id) => el("li", {}, el("i", { class: "in-fast" }), el("button", { type: "button", class: "link", onclick: () => SYN.card(id) }, fasts[id].name))),
+        ...Object.entries(SYN.fastKinds).filter(([kind]) => all.some(({ eat }) => eat === kind)).map(([kind, text]) => el("li", {}, el("i", { class: `eat-${kind}` }), text)),
+        ...some.map((id) => el("li", {}, el("button", { type: "button", class: "link", onclick: () => SYN.card(id) }, fasts[id].name))),
       );
       node.hidden = false;
       // the wheel is higher, so the month may begin above the window

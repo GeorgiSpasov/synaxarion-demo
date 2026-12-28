@@ -28,10 +28,23 @@
     const parts = [el("span", { "aria-hidden": "true" }, by < 0 ? "‹" : "›"), el("span", { class: "long" }, SYN.dayName(other)), el("span", { class: "short" }, SYN.dayName(other, true))];
     return el("a", { class: "button day-step", href: `#dnes/${other}`, "aria-label": `${by < 0 ? "Предишен" : "Следващ"} ден с данни: ${SYN.dayName(other)}` }, by < 0 ? parts : parts.reverse());
   };
+  // „петък, 2026 г. ▪ Пост с олио, Рождественски пост“
+  const fastLine = (day) => {
+    const fast = SYN.fastOf(day, day === today);
+    if (!fast) return null;
+    const { kind, departed, long, when } = fast;
+    return el(
+      "p",
+      { class: "own day-fast" },
+      el("span", {}, when),
+      el("span", { class: "what" }, kind ? el("i", { class: `eat-${kind}`, "aria-hidden": "true" }) : null, [departed && "Задушница", kind ? SYN.fastKinds[kind] : departed ? "" : "Няма пост"].filter(Boolean).join(", ")),
+      long ? el("button", { type: "button", class: "link", onclick: () => SYN.card(long) }, SYN.fasts[long].name) : null,
+    );
+  };
   const dayBar = (day, note) => {
     const button = el("button", { type: "button", class: "day", title: "Избери друг ден" }, el("span", {}, SYN.dayName(day)), SYN.calendarSign());
     const picker = SYN.picker(button, { chosen: day, has: (one) => one in days, choose: (one) => (location.hash = `#dnes/${one}`) });
-    return el("div", { class: "day-bar" }, dayStep(day, -1), el("div", { class: "day-now" }, el("h1", { tabindex: "-1" }, button), note ? el("p", { class: "own" }, note) : null, picker), dayStep(day, 1));
+    return el("div", { class: "day-bar" }, dayStep(day, -1), el("div", { class: "day-now" }, el("h1", { tabindex: "-1" }, button), note ? el("p", { class: "own" }, note) : null, fastLine(day), picker), dayStep(day, 1));
   };
 
   // One saint or feast alone on the day: the icon and what is known

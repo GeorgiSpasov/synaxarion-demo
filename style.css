@@ -48,6 +48,10 @@
   --t-red: #c23b2e26;
   --t-ink: #3f4a5526;
   --t-gray: #5c5c5c26;
+  --c-deep: #5a2f78;
+  --on-deep: #ffffff;
+  --red-on-tint: #a92d21;
+  --edge-deep: #5a2f78;
 
   --sea: #e3ecf1;
   --land: #f7f3e8;
@@ -84,6 +88,10 @@
     --t-red: #e0604f40;
     --t-ink: #c9d1d833;
     --t-gray: #9a9a9a33;
+    --c-deep: #6b3a94;
+    --on-deep: #ffffff;
+    --red-on-tint: #f7a59a;
+    --edge-deep: #d6c0ea;
     --sea: #25313a;
     --land: #3d3a33;
     --coast: #66757d;
@@ -116,6 +124,10 @@
   --t-red: #e0604f40;
   --t-ink: #c9d1d833;
   --t-gray: #9a9a9a33;
+  --c-deep: #6b3a94;
+  --on-deep: #ffffff;
+  --red-on-tint: #f7a59a;
+  --edge-deep: #d6c0ea;
   --sea: #25313a;
   --land: #3d3a33;
   --coast: #66757d;
@@ -624,6 +636,25 @@ section > h2 + .own {
 
 .day-now .own {
   margin-top: 0.35rem;
+}
+
+.day-fast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem 0.8rem;
+}
+
+.day-fast .what {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text);
+}
+
+.day-fast i {
+  flex: none;
 }
 
 .calendar-sign {
@@ -2402,22 +2433,61 @@ button.day-entry .day-name {
 
 .fast {
   fill: none;
-  stroke: var(--c-violet);
-  stroke-width: 9;
+  stroke: transparent;
+  stroke-width: 15;
   cursor: pointer;
 }
 
-.fast.thin {
-  stroke-width: 6;
-}
-
 .fast.on {
-  stroke-width: 15;
+  stroke: var(--t-violet);
+  stroke-width: 24;
 }
 
 .fast:focus-visible {
   outline: none;
   stroke: var(--text);
+}
+
+/* the days of fasting: a ring under the months */
+.eat {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 9;
+  pointer-events: none;
+}
+
+.eat.thin {
+  stroke-width: 6;
+}
+
+.eat-strict,
+.eat.strict {
+  --eat: var(--t-violet);
+  --edge: var(--c-violet);
+}
+
+.eat-oil,
+.eat.oil {
+  --eat: var(--t-green);
+  --edge: var(--c-green);
+}
+
+.eat-fish,
+.eat.fish {
+  --eat: var(--t-blue);
+  --edge: var(--c-blue);
+}
+
+.eat-milk,
+.eat.milk {
+  --eat: var(--t-gold);
+  --edge: var(--c-gold);
+}
+
+.eat-none,
+.eat.none {
+  --eat: var(--c-deep);
+  --edge: var(--edge-deep);
 }
 
 .hand {
@@ -2741,8 +2811,21 @@ button.day-entry .day-name {
   background: var(--surface);
 }
 
-.month-day.in-fast {
-  background: linear-gradient(var(--t-violet), var(--t-violet)) var(--surface);
+.month-day[class*="eat-"] {
+  background: linear-gradient(var(--eat), var(--eat)) var(--surface);
+}
+
+.month-sheet .month-day.eat-none :is(.date, .day-link, .eat-word, .in-day a) {
+  color: var(--on-deep);
+}
+
+/* the kind of the fast in words, so that the colour is not the only sign */
+.eat-word {
+  margin-top: auto;
+  padding-top: 0.3rem;
+  color: var(--text);
+  font-size: 0.8125rem;
+  line-height: 1.2;
 }
 
 .month-day.today {
@@ -2797,6 +2880,16 @@ button.day-link.great {
   color: var(--c-red);
 }
 
+/* on a coloured day the red is stronger */
+.month-day[class*="eat-"]:not(.eat-none).red .date,
+.month-day[class*="eat-"]:not(.eat-none) .day-link.great {
+  color: var(--red-on-tint);
+}
+
+.month-day[class*="eat-"] .in-day a {
+  color: var(--text);
+}
+
 .dots {
   display: none;
 }
@@ -2813,11 +2906,12 @@ button.day-link.great {
   padding-block: 0;
 }
 
-.legend .in-fast {
+.legend i[class*="eat-"],
+.day-fast i {
   width: 1.1rem;
   height: 1.1rem;
-  border: 1px solid var(--c-violet);
-  background: var(--t-violet);
+  border: 1px solid var(--edge);
+  background: var(--eat);
 }
 
 @media (hover: hover) {
@@ -2885,6 +2979,7 @@ button.day-link.great {
   }
 
   .month-week .long,
+  .month-day .eat-word,
   .month-day .in-day {
     display: none;
   }
@@ -2957,6 +3052,12 @@ button.day-link.great {
   .month-list .day-link {
     min-height: 2.5rem;
     align-items: center;
+  }
+
+  /* a day with only „Задушница“: level with its number */
+  .month-list .eat-word:only-child {
+    padding-top: 0.5rem;
+    font-size: 1rem;
   }
 
   .month-list .day-link svg {

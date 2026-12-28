@@ -39,9 +39,9 @@
     const feast = feasts[id];
     return feast.offset === undefined ? fixed([feast.month, feast.day]) + (old && !feast.stay ? 13 : 0) * DAY : pascha(year) + feast.offset * DAY;
   };
-  const fastDates = (id, of = year) => {
+  const fastDates = (id, of = year, julian = old) => {
     const fast = fasts[id];
-    const move = old ? 13 * DAY : 0;
+    const move = julian ? 13 * DAY : 0;
     return [fast.from ? fixed(fast.from, of) + move : pascha(of) + fast.fromOffset * DAY, fast.to ? fixed(fast.to, of) + move : pascha(of) + fast.toOffset * DAY];
   };
   const fastLength = (id) => Math.max(0, (fastDates(id)[1] - fastDates(id)[0]) / DAY + 1);
@@ -58,6 +58,62 @@
     if (to < from) return `През ${year} г. няма такъв пост: Вси светии е след 28 юни`;
     return `${from === to ? say(from) : `${say(from)} – ${say(to)}`}${fasts[id].from ? "" : ` ${year} г.`}, ${count(fastLength(id))}`;
   };
+  // What is eaten on a day: "" (no fast), "milk", "fish", "oil", "strict" or "none".
+  // From the calendar of the Holy Synod (bg-patriarshia.bg). Lent day by day is from pravoslaven-kalendar.com, because the
+  // Synod's calendar has no rule for it. "oil" on an ordinary Wednesday or Friday is our conclusion, to be confirmed.
+  SYN.fastKinds = { strict: "Строг пост", oil: "Пост с олио", fish: "Разрешава се риба", milk: "Млечна храна, яйца и риба", none: "Не се яде и не се пие" };
+  SYN.fastKind = (time, julian = old) => {
+    const own = new Date(time).getUTCFullYear();
+    const from = Math.round((time - pascha(own)) / DAY); // days after Pascha
+    const [month, day] = keyOf(julian ? time - 13 * DAY : time).split("-").map(Number);
+    const on = month * 100 + day;
+    const weekday = new Date(time).getUTCDay();
+    if (from === -2) return "none";
+    if (from >= -6 && from <= -4) return "strict";
+    if (on === 325 && from < 0) return "fish"; // Annunciation
+    if (from === -7) return "fish"; // Palm Sunday
+    if (from >= -48 && from <= -44) return "strict"; // the first week of Lent
+    if (from >= -48 && from < 0) return "oil";
+    if (from >= -55 && from <= -49) return "milk";
+    // the eve of Theophany, the Beheading of the Baptist and the Exaltation of the Cross; on a Saturday or a Sunday not strict
+    if (on === 105 || on === 829 || on === 914) return weekday % 6 ? "strict" : "oil";
+    // weeks without a fast: after the Nativity, the Publican and the Pharisee, Pascha and Pentecost
+    if (on >= 1225 || on <= 104 || (from >= -70 && from <= -64) || (from >= 0 && from <= 6) || (from >= 49 && from <= 55)) return "";
+    if (on === 806 || on === 1121 || on === 1206) return "fish";
+    const fasting = (on >= 1115 && on <= 1224) || (on >= 801 && on <= 814) || (from >= 57 && on <= 628);
+    if (fasting) return "oil";
+    if (weekday !== 3 && weekday !== 5) return "";
+    return on === 815 ? "fish" : "oil";
+  };
+  // The Saturdays of the departed: before Meatfare Sunday, before Pentecost and before the day of the Archangel Michael
+  SYN.departed = (time) => {
+    const own = new Date(time).getUTCFullYear();
+    const from = Math.round((time - pascha(own)) / DAY);
+    const before = (fixed([11, 8], own + 1) + (old ? 13 : 0) * DAY - time) / DAY;
+    return from === -57 || from === 48 || (new Date(time).getUTCDay() === 6 && before >= 1 && before <= 7);
+  };
+
+  // The days of one kind that follow each other: [first, after the last]
+  const runs = (found, kind) => {
+    const result = [];
+    for (let i = 0; i < found.length; i++) {
+      if (found[i] !== kind) continue;
+      const first = i;
+      while (found[i + 1] === kind) i++;
+      result.push([first, i + 1]);
+    }
+    return result;
+  };
+  // What the first page says about the fast of a day ("1-30"), in the year of the wheel. Nothing for 29 February of a common year.
+  SYN.fastOf = (key, isToday) => {
+    if (isToday && old) return null; // today is a day of the new style
+    const time = isToday ? today : fixed(key.split("-").map(Number)) + (old ? 13 : 0) * DAY;
+    if (!isToday && keyOf(old ? time - 13 * DAY : time) !== key) return null;
+    const own = `${new Date(time).getUTCFullYear()} г.`;
+    const weekday = ["неделя", "понеделник", "вторник", "сряда", "четвъртък", "петък", "събота"][new Date(time).getUTCDay()];
+    return { kind: SYN.fastKind(time), departed: SYN.departed(time), long: SYN.dayAt(time).fasts[0], when: old ? `${weekday}, ${say(time)} ${own} по новия стил` : isToday ? weekday : `${weekday}, ${own}` };
+  };
+
   // A day of the civil calendar in the chosen style: its place in the church calendar ("1-30"), the feasts and the fasts
   const keyOf = (time) => `${new Date(time).getUTCMonth() + 1}-${new Date(time).getUTCDate()}`;
   SYN.dayAt = (time) => {
@@ -182,7 +238,7 @@
         ),
         el("fieldset", { class: "switch" }, el("legend", { class: "hidden-text" }, "Календар"), radio("new", "Нов стил"), radio("old", "Стар стил")),
       ),
-      el("p", { class: "own" }, "Църковната година започва горе, на 1 септември, и върви по часовниковата стрелка. Неподвижните празници са по външния кръг, а подвижните са по вътрешния и се завъртат с Пасха, когато смените годината. Изберете месец, за да видите дните му."),
+      el("p", { class: "own" }, "Църковната година започва горе, на 1 септември, и върви по часовниковата стрелка. Неподвижните празници са по външния кръг, а подвижните са по вътрешния и се завъртат с Пасха, когато смените годината. Цветният пръстен под месеците показва постните дни. Изберете месец, за да видите дните му."),
       box,
       el("div", { class: "bar" }, el("button", { type: "button", class: "button", onclick: () => walk(-1) }, "Предишен"), said, el("button", { type: "button", class: "button", onclick: () => walk(1) }, "Следващ")),
       line,
@@ -190,7 +246,7 @@
         "ul",
         { class: "legend own centred" },
         [["g", "Господски празник"], ["b", "Богородичен празник"], ["s", "Памет на светии"]].map(([kind, name]) => el("li", {}, svg("svg", { width: 20, height: 20, viewBox: "-10 -10 20 20", "aria-hidden": "true" }, ...mark(kind).filter(Boolean)), name)),
-        [["fast", "Пост"], ["hand", "Подвижни дни около Пасха"]].map(([kind, name]) => el("li", {}, svg("svg", { width: 28, height: 14, "aria-hidden": "true" }, svg("path", { d: "M2 7H26", class: kind })), name)),
+        [...Object.entries(SYN.fastKinds).map(([kind, name]) => [`eat ${kind}`, name]), ["hand", "Подвижни дни около Пасха"]].map(([kind, name]) => el("li", {}, svg("svg", { width: 28, height: 14, "aria-hidden": "true" }, svg("path", { d: "M2 7H26", class: kind })), name)),
         el("li", {}, svg("svg", { width: 10, height: 18, "aria-hidden": "true" }, svg("path", { d: "M5 1V17", class: "today" })), "Днес"),
       ),
       el("details", {}, el("summary", {}, "Празниците като списък"), list),
@@ -213,6 +269,7 @@
     const arcs = new Map();
     const instead = new Map(); // a feast without its own mark → the second mark of the same day
     let hand;
+    let eats; // the days of fasting, one path for every kind
     let todayMark;
     let middle;
 
@@ -284,6 +341,7 @@
       rings.push(svg("circle", { cx, cy, r: inner(), class: "inner-ring" }));
       for (const id of Object.keys(fasts)) arcs.set(id, svg("path", { class: "fast", ...button(id, fasts[id].name) }, svg("title", {}, fasts[id].name)));
       hand = svg("path", { class: "hand" });
+      eats = Object.keys(SYN.fastKinds).map((kind) => svg("path", { class: `eat ${kind}` }));
       todayMark = svg("line", { class: "today" });
       middle = svg("text", { x: centre(), y: cy - 14, class: "middle", "text-anchor": "middle" });
 
@@ -297,7 +355,7 @@
         const group = svg("g", { class: "feast", ...button(id, `${feast.name}, ${SYN.feastDate(id)}`) }, svg("title", {}, feast.name), leader, label, spot);
         nodes.set(id, { group, label, leader, spot, movable, text, ...outs.get(id) });
       }
-      picture.replaceChildren(...rings, ...arcs.values(), hand, ...letters, todayMark, middle, ...[...nodes.values()].map(({ group }) => group));
+      picture.replaceChildren(...rings, ...arcs.values(), ...eats, hand, ...letters, todayMark, middle, ...[...nodes.values()].map(({ group }) => group));
       for (const node of nodes.values()) node.wide = SYN.textWidth(node.text, 14);
     };
 
@@ -318,6 +376,10 @@
         node.style.display = to > from ? "" : "none";
         if (to > from) node.setAttribute("d", arc(angleOf(from), angleOf(to), R - 44));
       }
+      // the days themselves are drawn when the wheel stands still
+      const still = easter === target().easter && moved === target().moved;
+      const found = still ? Array.from({ length: days() }, (_, i) => SYN.fastKind(start + i * DAY)) : [];
+      Object.keys(SYN.fastKinds).forEach((kind, n) => eats[n].setAttribute("d", runs(found, kind).map(([from, to]) => arc(angleOf(from), angleOf(to), R - 44)).join("")));
       hand.setAttribute("d", arc(angleOf(easter - 49), angleOf(easter + 56), inner()));
 
       const outside = [];
@@ -600,16 +662,16 @@
       const [bx, by] = point(angle, R + 2);
       const [hx, hy] = point(angle, R + 7);
       const easter = (pascha(year) - start) / DAY;
+      const ranges = [...Object.keys(fasts).map((id) => fastDates(id, year, false)), [pascha(year) - 55 * DAY, pascha(year) - 49 * DAY]];
+      const found = Array.from({ length: days() }, (_, i) => start + i * DAY).map((time) => (ranges.some(([from, to]) => time >= from && time <= to) ? SYN.fastKind(time, false) : ""));
       picture.setAttribute("viewBox", `0 0 ${width} ${height}`);
       picture.setAttribute("width", width);
       picture.setAttribute("height", height);
       picture.replaceChildren(
         ...rings,
         svg("path", { d: arc(angleOf(easter - 49), angleOf(easter + 56), R - 48), class: "hand thin" }),
-        ...Object.keys(fasts)
-          .map((id) => fastDates(id))
-          .filter(([from, to]) => to >= from)
-          .map(([from, to]) => svg("path", { d: arc(angleOf((from - start) / DAY), angleOf((to - start) / DAY + 1), R - 38), class: "fast thin" })),
+        // only the long fasts and the week before Lent; single days would be too small here
+        ...Object.keys(SYN.fastKinds).map((kind) => svg("path", { d: runs(found, kind).map(([from, to]) => arc(angleOf(from), angleOf(to), R - 38)).join(""), class: `eat thin ${kind}` })),
         ...letters,
         svg("line", { x1: ax, y1: ay, x2: bx, y2: by, class: "needle" }),
         svg("circle", { cx: hx, cy: hy, r: 7, class: "needle-head" }),
