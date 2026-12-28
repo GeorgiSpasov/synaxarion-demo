@@ -2802,6 +2802,7 @@ button.day-entry .day-name {
 }
 
 .month-day {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 6.6rem;
@@ -2819,7 +2820,7 @@ button.day-entry .day-name {
   color: var(--on-deep);
 }
 
-/* the kind of the fast in words, so that the colour is not the only sign */
+/* „Задушница“ in a day; in the list on a phone also the kind of the fast */
 .eat-word {
   margin-top: auto;
   padding-top: 0.3rem;

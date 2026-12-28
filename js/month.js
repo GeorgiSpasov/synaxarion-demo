@@ -70,6 +70,9 @@
         return church in days ? el("a", { class: "date", href: `#dnes/${church}`, "aria-label": `${number} ${name}, към страницата на деня` }, text) : el("span", { class: "date" }, text);
       };
       const classOf = ({ at, weekday, eat, names }) => [eat && `eat-${eat}`, at === today && "today", (weekday === 6 || names.some(({ great }) => great)) && "red"].filter(Boolean).join(" ");
+      // the colour of a day is explained in the legend; screen readers get it in words
+      const inCell = ({ eat, departed }) => [departed ? el("span", { class: "eat-word own" }, el("b", {}, "Задушница")) : null, eat ? el("span", { class: "hidden-text" }, SYN.fastKinds[eat]) : null];
+      // the list on a phone has no colours, so there the fast is in words
       const wordOf = ({ eat, departed }) => (eat || departed ? el("span", { class: "eat-word own" }, departed ? el("b", {}, "Задушница") : null, departed && eat ? ", " : null, eat ? { strict: "строг пост", oil: "с олио", fish: "риба", milk: "млечна храна", none: "без храна" }[eat] : null) : null);
       grid.replaceChildren(
         ...all.map((day, i) => {
@@ -80,7 +83,7 @@
             { class: `month-day ${classOf(day)}`, style: i ? null : { "grid-column-start": weekday + 1 } },
             numberOf(day),
             el("span", { class: "in-day" }, names.slice(0, most).map(entry), names.length > most ? el("a", { class: "own", href: `#dnes/${church}` }, `и още ${names.length - most}`) : null),
-            wordOf(day),
+            ...inCell(day),
             el("span", { class: "dots", "aria-hidden": "true" }, names.slice(0, 3).map(({ great }) => el("i", { class: great ? "great" : "" }))),
           );
         }),
