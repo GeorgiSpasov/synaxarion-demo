@@ -104,6 +104,13 @@
     }
     return result;
   };
+  // The kinds of the days on a wheel that begins on `start`: the long fasts and the week before Lent, and with `single` also
+  // the three fasts of one day. The ordinary Wednesdays and Fridays are only in the months, here they would be too many.
+  const ringDays = (start, julian, single) => {
+    const ranges = [...Object.keys(fasts).map((id) => fastDates(id, year, julian)), [pascha(year) - 55 * DAY, pascha(year) - 49 * DAY]];
+    const shown = (time) => ranges.some(([from, to]) => time >= from && time <= to) || (single && ["1-5", "8-29", "9-14"].includes(keyOf(julian ? time - 13 * DAY : time)));
+    return Array.from({ length: days() }, (_, i) => start + i * DAY).map((time) => (shown(time) ? SYN.fastKind(time, julian) : ""));
+  };
   // What the first page says about the fast of a day ("1-30"), in the year of the wheel. Nothing for 29 February of a common year.
   SYN.fastOf = (key, isToday) => {
     if (isToday && old) return null; // today is a day of the new style
@@ -238,7 +245,7 @@
         ),
         el("fieldset", { class: "switch" }, el("legend", { class: "hidden-text" }, "Календар"), radio("new", "Нов стил"), radio("old", "Стар стил")),
       ),
-      el("p", { class: "own" }, "Църковната година започва горе, на 1 септември, и върви по часовниковата стрелка. Неподвижните празници са по външния кръг, а подвижните са по вътрешния и се завъртат с Пасха, когато смените годината. Цветният пръстен под месеците показва постните дни. Изберете месец, за да видите дните му."),
+      el("p", { class: "own" }, "Църковната година започва горе, на 1 септември, и върви по часовниковата стрелка. Неподвижните празници са по външния кръг, а подвижните са по вътрешния и се завъртат с Пасха, когато смените годината. Цветният пръстен показва постите без обикновените сряди и петъци. Изберете месец, за да видите дните му."),
       box,
       el("div", { class: "bar" }, el("button", { type: "button", class: "button", onclick: () => walk(-1) }, "Предишен"), said, el("button", { type: "button", class: "button", onclick: () => walk(1) }, "Следващ")),
       line,
@@ -378,7 +385,7 @@
       }
       // the days themselves are drawn when the wheel stands still
       const still = easter === target().easter && moved === target().moved;
-      const found = still ? Array.from({ length: days() }, (_, i) => SYN.fastKind(start + i * DAY)) : [];
+      const found = still ? ringDays(start, old, true) : [];
       Object.keys(SYN.fastKinds).forEach((kind, n) => eats[n].setAttribute("d", runs(found, kind).map(([from, to]) => arc(angleOf(from), angleOf(to), R - 44)).join("")));
       hand.setAttribute("d", arc(angleOf(easter - 49), angleOf(easter + 56), inner()));
 
@@ -662,8 +669,7 @@
       const [bx, by] = point(angle, R + 2);
       const [hx, hy] = point(angle, R + 7);
       const easter = (pascha(year) - start) / DAY;
-      const ranges = [...Object.keys(fasts).map((id) => fastDates(id, year, false)), [pascha(year) - 55 * DAY, pascha(year) - 49 * DAY]];
-      const found = Array.from({ length: days() }, (_, i) => start + i * DAY).map((time) => (ranges.some(([from, to]) => time >= from && time <= to) ? SYN.fastKind(time, false) : ""));
+      const found = ringDays(start, false);
       picture.setAttribute("viewBox", `0 0 ${width} ${height}`);
       picture.setAttribute("width", width);
       picture.setAttribute("height", height);
