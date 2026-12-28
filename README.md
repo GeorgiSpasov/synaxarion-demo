@@ -6,28 +6,26 @@ It is not an official publication, and the texts have not been reviewed by theol
 
 ## Open
 
-Open `sketch/index.html` with a double click. There is nothing to install or build, and it needs no server.
+- Online: https://georgispasov.github.io/synaxarion-demo/
+- On a computer: open `index.html` with a double click. There is nothing to install or build, and it needs no server.
 
-## Publish on Vercel
+## Publish a new version
 
-The page is plain HTML, CSS and JavaScript in the folder `sketch`, so it is published as it is.
+GitHub Pages publishes the files as they are, a few minutes after every push to `master`.
 
-1. On vercel.com choose Add New → Project and import this repository.
-2. At "Root Directory" press Edit and choose `sketch`. Leave the other settings as they are, and press Deploy.
+It is turned on once, in the repository under Settings → Pages: source "Deploy from a branch", branch `master`, folder `/ (root)`. On GitHub's free plan the repository has to be public for it.
 
-After that every push to `master` publishes a new version. The free plan [doesn't deploy](https://vercel.com/docs/git#using-hobby-teams) commits by anyone but the owner of the Vercel account, so check that `git config user.email` is a verified email of your GitHub account.
-
-Search engines are asked not to list the page (`robots` in `sketch/index.html`). Remove that line when the encyclopedia is approved.
+Search engines are asked not to list the page (`robots` in `index.html`). Remove that line when the encyclopedia is approved.
 
 ## Where things are
 
-- `sketch/js/data/`: the texts, one file for each group of saints. Every text has its source: `src: ["1:671"]` is volume 1, page 671. Edit them by hand.
+- `js/data/`: the texts, one file for each group of saints. Every text has its source: `src: ["1:671"]` is volume 1, page 671. Edit them by hand.
   - `works.js`: the works of the saints, with the page in „Патрология“
   - `days.js`: the saints and feasts of each day
   - `pictures.js`: the icons, where they come from and their rights
-- `sketch/js/`: one file for each part of the page
-- `sketch/style.css`: the colors and the layout, light and dark
-- `sketch/img/`, `sketch/fonts/`: icons and fonts
+- `js/`: one file for each part of the page
+- `style.css`: the colors and the layout, light and dark
+- `img/`, `fonts/`: icons and fonts
 
 Two folders are only on the computer, because they are big (see `.gitignore`):
 
