@@ -1,0 +1,3510 @@
+/* Colors and fonts of bible-topics-demo, with six colors for the infographics.
+   --c-… lines and marks, --t-… the same color as a light fill.
+   Two voices: Simbal for the content, Sofia Sans for the page's own words (.own) and for dates (.dates). */
+
+@font-face {
+  font-family: "Simbal";
+  src: url("fonts/Simbal-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Old";
+  src: url("fonts/oldc.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("fonts/SofiaSans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  --gold: #c28510;
+  --gold-text: #8a5c08;
+  --gold-light: rgba(217, 151, 29, 0.2);
+  --text: #222222;
+  --gray: #636363;
+  --line: #d7d7d7;
+  --field: #a9a9a9;
+  --box: #f0f0f0;
+  --surface: #ffffff;
+  --background: #fafafa;
+  --shade: rgba(20, 14, 6, 0.6);
+
+  --c-gold: #c28510;
+  --c-blue: #1f6fb8;
+  --c-green: #2c8a4b;
+  --c-violet: #8a4fb0;
+  --c-red: #c23b2e;
+  --c-ink: #3f4a55;
+  --c-gray: #5c5c5c;
+  --t-gold: #c2851030;
+  --t-blue: #1f6fb826;
+  --t-green: #2c8a4b26;
+  --t-violet: #8a4fb026;
+  --t-red: #c23b2e26;
+  --t-ink: #3f4a5526;
+  --t-gray: #5c5c5c26;
+
+  --sea: #e3ecf1;
+  --land: #f7f3e8;
+  --coast: #aebbc1;
+
+  --nav: 3rem;
+  --sans: "Sofia Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --gold: #d9971d;
+    --gold-text: #e8b04b;
+    --text: #d6d6d6;
+    --gray: #a8a8a8;
+    --line: #4a4a4a;
+    --field: #7c7c7c;
+    --box: #262626;
+    --surface: #303030;
+    --background: #2b2b2b;
+    --shade: rgba(0, 0, 0, 0.7);
+    --c-gold: #c88d20;
+    --c-blue: #4a90d9;
+    --c-green: #2e9e58;
+    --c-violet: #a674cf;
+    --c-red: #e0604f;
+    --c-ink: #c9d1d8;
+    --c-gray: #9a9a9a;
+    --t-gold: #c88d2040;
+    --t-blue: #4a90d940;
+    --t-green: #2e9e5840;
+    --t-violet: #a674cf40;
+    --t-red: #e0604f40;
+    --t-ink: #c9d1d833;
+    --t-gray: #9a9a9a33;
+    --sea: #25313a;
+    --land: #3d3a33;
+    --coast: #66757d;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --gold: #d9971d;
+  --gold-text: #e8b04b;
+  --text: #d6d6d6;
+  --gray: #a8a8a8;
+  --line: #4a4a4a;
+  --field: #7c7c7c;
+  --box: #262626;
+  --surface: #303030;
+  --background: #2b2b2b;
+  --shade: rgba(0, 0, 0, 0.7);
+  --c-gold: #c88d20;
+  --c-blue: #4a90d9;
+  --c-green: #2e9e58;
+  --c-violet: #a674cf;
+  --c-red: #e0604f;
+  --c-ink: #c9d1d8;
+  --c-gray: #9a9a9a;
+  --t-gold: #c88d2040;
+  --t-blue: #4a90d940;
+  --t-green: #2e9e5840;
+  --t-violet: #a674cf40;
+  --t-red: #e0604f40;
+  --t-ink: #c9d1d833;
+  --t-gray: #9a9a9a33;
+  --sea: #25313a;
+  --land: #3d3a33;
+  --coast: #66757d;
+  color-scheme: dark;
+}
+
+/* ---------- basics ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav) + 1rem);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Simbal", -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--gold);
+  font-family: "Old", serif;
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: 2.6rem;
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  color: var(--gold-text);
+  font-size: 1.3rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--gold-text);
+}
+
+img {
+  display: block;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* the page's own words: instructions, notes, sources */
+.own {
+  color: var(--gray);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.dates,
+.when {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+}
+
+.role {
+  color: var(--gray);
+}
+
+.hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.link {
+  padding: 0.3rem 0;
+  color: var(--gold-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.button,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--field);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.chip {
+  min-height: 2.25rem;
+  padding: 0.2rem 0.65rem;
+  border-color: var(--line);
+  text-align: center;
+}
+
+.strong {
+  border-color: var(--gold);
+  background: var(--gold-light);
+}
+
+.button:disabled {
+  border-color: var(--line);
+  color: var(--gray);
+  cursor: default;
+  opacity: 0.6;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block: 0.9rem;
+}
+
+.bar.start {
+  justify-content: flex-start;
+}
+
+.pair {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plain li {
+  padding-block: 0.2rem;
+}
+
+.known {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.known li {
+  margin-bottom: 0.25rem;
+}
+
+.known li::marker {
+  color: var(--gold);
+}
+
+.row .own {
+  margin-bottom: 0.3rem;
+}
+
+.said {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-height: 3rem;
+  padding-top: 0.6rem;
+}
+
+.said.centre-text {
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 6.5rem;
+}
+
+.centre-text {
+  text-align: center;
+}
+
+.face {
+  --size: var(--face, 40px);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  overflow: hidden;
+  border: 2px solid var(--c, var(--gold));
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--gold-text);
+  font-family: "Old", serif;
+  font-size: calc(var(--size) * 0.55);
+  line-height: 1;
+}
+
+/* the letters of the old font stand high in their line */
+.face span {
+  padding-top: 0.28em;
+}
+
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.face.all {
+  font-family: var(--sans);
+}
+
+/* heretics and persecutors, and those who are not saints */
+.face.against {
+  border-color: var(--c, var(--c-red));
+  color: var(--c-red);
+}
+
+.face.other {
+  border-color: var(--c, var(--field));
+  color: var(--gray);
+}
+
+.tag {
+  color: var(--c-red);
+}
+
+details {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+summary {
+  padding: 0.65rem 0;
+  color: var(--gold-text);
+  cursor: pointer;
+}
+
+details ol,
+details ul {
+  margin: 0 0 1rem;
+  padding-left: 1.6rem;
+}
+
+details h3 {
+  margin-top: 0.75rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend.centred {
+  justify-content: center;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend .dot {
+  margin: 0;
+}
+
+@media (hover: hover) {
+  .button:not(:disabled):hover,
+  .chip:hover {
+    border-color: var(--gold);
+    background: var(--gold-light);
+  }
+
+  .link:hover,
+  nav a:hover {
+    color: var(--gold);
+  }
+}
+
+@media (pointer: coarse) {
+  .chip {
+    min-height: 2.75rem;
+  }
+
+  .link {
+    padding: 0.6rem 0;
+  }
+}
+
+/* ---------- top of the page ---------- */
+
+.top,
+nav > div,
+main {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.1rem 0.7rem;
+}
+
+.home {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site {
+  display: block;
+  color: var(--gold);
+  font-family: "Old", serif;
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.under {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.cross-sign {
+  flex: none;
+}
+
+.cross-sign path {
+  fill: var(--gold);
+}
+
+.cross-sign path:nth-child(-n + 2) {
+  stroke: var(--gold);
+  stroke-width: 5;
+}
+
+.cross-sign path:first-child {
+  fill: none;
+}
+
+.draft {
+  flex: none;
+  margin-left: auto;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--gold);
+  color: var(--gold-text);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+}
+
+nav {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--background);
+}
+
+nav > div {
+  display: flex;
+  gap: 1.75rem;
+  height: var(--nav);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+nav a {
+  display: flex;
+  flex: none;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav a:focus-visible {
+  outline-offset: -3px;
+}
+
+nav a[aria-current] {
+  border-color: var(--gold);
+  color: var(--gold-text);
+}
+
+main {
+  min-height: 60vh;
+  padding-block: 1.5rem 4rem;
+}
+
+section {
+  margin-top: 3rem;
+}
+
+section > h2 {
+  margin-bottom: 0.6rem;
+}
+
+section > h2 + .own {
+  max-width: 46rem;
+  margin-bottom: 0.9rem;
+}
+
+.page-head {
+  margin-bottom: 1.1rem;
+}
+
+.page-head .own {
+  max-width: 46rem;
+  margin-top: 0.35rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+}
+
+/* ---------- the first page ---------- */
+
+.day-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.day-now {
+  position: relative;
+  text-align: center;
+}
+
+.day-now h1 {
+  font-size: 2.2rem;
+}
+
+/* the date opens the calendar */
+.day {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  padding: 0.15rem 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* the letters of the old font stand high in their line */
+.day span {
+  padding-top: 0.3em;
+}
+
+.day-now .own {
+  margin-top: 0.35rem;
+}
+
+.calendar-sign {
+  flex: none;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.75;
+}
+
+.day-step {
+  font-family: var(--sans);
+  white-space: nowrap;
+}
+
+.day-step .short {
+  display: none;
+}
+
+.picker {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 0.4rem);
+  left: 50%;
+  width: 20rem;
+  padding: 0.75rem;
+  border: 1px solid var(--gold);
+  background: var(--surface);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  font-family: var(--sans);
+  transform: translateX(-50%);
+}
+
+.picker-head,
+.picker-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker-head .button {
+  width: 2.75rem;
+  padding: 0;
+  font-size: 1.3rem;
+}
+
+.picker-title {
+  font-weight: 700;
+}
+
+.picker-week,
+.picker-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.picker-week {
+  margin-top: 0.5rem;
+  color: var(--gray);
+  font-size: 0.875rem;
+}
+
+.picker-day {
+  position: relative;
+  height: 2.6rem;
+  border: 1px solid transparent;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+}
+
+/* a dot under every day with data */
+.picker-day.has {
+  font-weight: 700;
+}
+
+.picker-day.has::after,
+.picker-foot .has {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  content: "";
+}
+
+.picker-day.has::after {
+  position: absolute;
+  bottom: 0.25rem;
+  left: calc(50% - 3px);
+}
+
+.picker-foot .has {
+  display: inline-block;
+  margin-right: 0.45rem;
+  vertical-align: 0.12em;
+}
+
+.picker-day.today {
+  border-color: var(--field);
+}
+
+.picker-day[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold-light);
+}
+
+.picker-foot {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.no-data {
+  padding-block: 4rem;
+  color: var(--gray);
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+/* several saints on one day: an equal list */
+.day-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr));
+  gap: 0.25rem 1.25rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day-entry {
+  --face: 64px;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 5rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid transparent;
+  color: inherit;
+  text-decoration: none;
+}
+
+.day-name {
+  display: block;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+a.day-entry .day-name,
+button.day-entry .day-name {
+  color: var(--gold-text);
+}
+
+.day-entry .dates {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.9375rem;
+}
+
+.face.empty {
+  border-color: var(--line);
+  color: var(--gray);
+}
+
+@media (hover: hover) {
+  .day:hover,
+  a.day-entry:hover,
+  button.day-entry:hover {
+    border-color: var(--gold);
+    background: var(--gold-light);
+  }
+
+  .picker-day:hover {
+    border-color: var(--gold);
+  }
+}
+
+.today-main {
+  display: flex;
+  gap: 2.25rem;
+  margin-top: 1.5rem;
+}
+
+.today-icon {
+  flex: none;
+  width: min(21rem, 34%);
+}
+
+.today-icon img {
+  width: 100%;
+  height: auto;
+  max-height: 30rem;
+  border: 1px solid var(--line);
+  object-fit: contain;
+}
+
+.today-about,
+.story-about {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-width: 0;
+  max-width: 46rem;
+}
+
+.today-about h2,
+.story-about h1 {
+  margin-bottom: -0.35rem;
+}
+
+.today-about h2 {
+  font-size: 2.6rem;
+}
+
+.today-about .dates,
+.story-about .dates,
+#card-body > .dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.4rem;
+}
+
+.previews {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.today-main + .previews {
+  margin-top: 2.5rem;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 12;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.preview.half {
+  grid-column: span 6;
+}
+
+.preview h2 {
+  font-size: 1.6rem;
+}
+
+.preview .own {
+  margin-bottom: 0.7rem;
+}
+
+.preview > div {
+  margin-block: auto;
+}
+
+.preview .place text {
+  font-size: 13px;
+}
+
+.preview .spot-of text {
+  font-size: inherit;
+}
+
+.spot-of .where {
+  fill: var(--gray);
+  font-family: var(--sans);
+}
+
+.preview h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.preview .place {
+  cursor: inherit;
+}
+
+@media (hover: hover) {
+  .preview:hover {
+    border-color: var(--gold);
+  }
+
+  a.preview:hover h2,
+  .preview h2 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* ---------- saints ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 1rem;
+}
+
+.own + .tiles {
+  margin-top: 0.8rem;
+}
+
+.tiles + h2 {
+  margin: 2.5rem 0 0.8rem;
+}
+
+/* the search and the letters; the names that are found stand in place of the pictures */
+.index {
+  margin-bottom: 1.6rem;
+}
+
+.index input {
+  width: 100%;
+  max-width: 30rem;
+  height: 3rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--field);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.index input::placeholder {
+  color: var(--gray);
+  opacity: 1;
+}
+
+.index input:focus {
+  border-color: var(--gold);
+  outline: 2px solid var(--gold-light);
+}
+
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+}
+
+.letters button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.letters button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold-light);
+}
+
+.found {
+  margin-top: 1.4rem;
+}
+
+.found-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+/* the letters of the old font stand high in their line */
+.found-head h2 {
+  padding-top: 0.3em;
+  line-height: 1;
+}
+
+.found-head .button {
+  margin-left: auto;
+}
+
+.found h3 {
+  margin: 1.2rem 0 0.4rem;
+}
+
+.name-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+  gap: 0.15rem 1.25rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.name-row {
+  --face: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid transparent;
+  color: inherit;
+  text-decoration: none;
+}
+
+.row-name,
+.row-more {
+  display: block;
+}
+
+.row-name {
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+.row-more {
+  color: var(--gray);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.row-more .tag::after {
+  color: var(--gray);
+  content: " · ";
+}
+
+.row-more .tag:last-child::after {
+  content: none;
+}
+
+/* those with their own page, and those who are not saints */
+.page .row-name {
+  color: var(--gold-text);
+}
+
+.against .row-name,
+.other .row-name {
+  color: var(--gray);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-bottom: 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.tile > * {
+  padding-inline: 0.6rem;
+}
+
+.tile-picture {
+  display: grid;
+  place-items: center;
+  height: 13rem;
+  margin-bottom: 0.4rem;
+  padding: 0;
+  overflow: hidden;
+  background: var(--box);
+  color: var(--gold);
+  font-family: "Old", serif;
+  font-size: 5rem;
+}
+
+.tile-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.tile-name {
+  color: var(--gold-text);
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.tile-role {
+  color: var(--gray);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.tile .dates {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  font-size: 0.9375rem;
+}
+
+@media (hover: hover) {
+  .tile:hover,
+  .letters button:hover {
+    border-color: var(--gold);
+  }
+
+  .name-row:hover {
+    border-color: var(--gold);
+    background: var(--gold-light);
+  }
+}
+
+/* ---------- a saint or a feast ---------- */
+
+.story-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.story-icon {
+  flex: none;
+  width: 13rem;
+}
+
+.story-icon img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+/* the list on the left is as high as the event and the map on the right; only the list and the event scroll */
+.life {
+  display: grid;
+  grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.life-list {
+  display: flex;
+  flex-direction: column;
+  height: 0;
+  min-height: 100%;
+}
+
+.life-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.life-bar .button {
+  min-width: 6rem;
+}
+
+.life-now .map {
+  height: clamp(17rem, 100vh - 29.5rem, 33rem);
+  margin-top: 0.7rem;
+}
+
+.life-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.5rem;
+  margin-top: 0.4rem;
+}
+
+.life-ways .legend {
+  margin: 0;
+}
+
+.life-steps {
+  display: none;
+}
+
+.details {
+  height: 19rem;
+  padding: 0.9rem 1.2rem 1rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.event-body {
+  display: flow-root;
+}
+
+.event-body > * + * {
+  margin-top: 0.55rem;
+}
+
+.event-body h3 {
+  font-size: 1.5rem;
+}
+
+.event-body h3 + .dates {
+  margin-top: 0.15rem;
+}
+
+.event-pictures {
+  display: flex;
+  float: left;
+  gap: 0.4rem;
+  max-width: 46%;
+  margin: 0 1.2rem 0.4rem 0;
+}
+
+.event-pictures button {
+  flex: 1;
+  max-width: 8rem;
+}
+
+.event-pictures img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.event-pictures.wide button {
+  max-width: 17rem;
+}
+
+.events {
+  flex: 1;
+  margin: 0.7rem 0 0;
+  padding: 0.6rem 0.4rem 0.6rem 0.5rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  list-style: none;
+}
+
+.part {
+  padding: 0.7rem 0 0.2rem;
+}
+
+.part:first-child {
+  padding-top: 0;
+}
+
+/* the life as an upright line: the years on the left, the dots on the line, the titles on the right */
+.event {
+  --when: 6.2rem;
+  position: relative;
+}
+
+.event::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--when) + 0.7rem + 6px);
+  width: 2px;
+  background: var(--line);
+  content: "";
+}
+
+.event.seen::before,
+.event.on::before {
+  background: var(--gold);
+}
+
+.event-head {
+  display: grid;
+  grid-template-columns: var(--when) 14px minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: start;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.4rem 0.3rem 0;
+}
+
+.when {
+  font-size: 0.875rem;
+}
+
+.event .when {
+  padding-top: 0.12rem;
+  line-height: 1.25;
+  text-align: right;
+  overflow-wrap: break-word;
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 0.25rem;
+  border: 2.5px solid var(--gold);
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.dot.reign {
+  background: linear-gradient(90deg, var(--gold) 50%, var(--background) 50%);
+}
+
+.dot.none {
+  background: var(--background);
+}
+
+.event.on .dot {
+  box-shadow: 0 0 0 3px var(--background), 0 0 0 5px var(--gold);
+}
+
+.event.on .event-head {
+  background: var(--gold-light);
+}
+
+.event-title {
+  line-height: 1.3;
+}
+
+@media (hover: hover) {
+  .event-head:hover .event-title {
+    color: var(--gold-text);
+  }
+}
+
+@media (pointer: coarse) {
+  .event-head {
+    min-height: 2.75rem;
+    padding-block: 0.6rem 0.5rem;
+  }
+}
+
+/* ---------- card: slides over the page only when something is chosen ---------- */
+
+#card {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 25rem;
+  border-left: 1px solid var(--gold);
+  background: var(--surface);
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.14);
+  transform: translateX(105%);
+  transition: transform 0.25s;
+}
+
+#card.open {
+  transform: none;
+}
+
+#card-body {
+  height: 100%;
+  padding: 1.25rem 1.4rem 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#card-body > * + * {
+  margin-top: 0.7rem;
+}
+
+#card-body h2 {
+  padding-right: 2.5rem;
+  font-size: 1.75rem;
+}
+
+#card-body h2 + .role,
+#card-body .own + h2 {
+  margin-top: 0.15rem;
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  top: 0.4rem;
+  right: 0.9rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--surface);
+  color: var(--gray);
+  font-family: Tahoma, sans-serif;
+  font-size: 1.6rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#card-body > .tag + h2 {
+  margin-top: 0.1rem;
+}
+
+.card-picture img {
+  max-width: 100%;
+  height: auto;
+  max-height: 17rem;
+  width: auto;
+  border: 1px solid var(--line);
+}
+
+.card-picture.small {
+  float: right;
+  width: 7rem;
+  margin: 0 0 0.5rem 0.9rem;
+}
+
+.card-picture.small img {
+  width: 100%;
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  margin-bottom: 0.6rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--c);
+}
+
+.links li > span {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+#card-body .row {
+  clear: both;
+}
+
+/* ---------- window for an icon ---------- */
+
+.viewer {
+  width: min(76rem, 100vw - 2rem);
+  max-width: none;
+  height: min(60rem, 100vh - 2rem);
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 23rem;
+}
+
+.viewer::backdrop {
+  background: var(--shade);
+}
+
+.large {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 1rem;
+  background: var(--box);
+}
+
+.large > img {
+  max-width: 100%;
+  max-height: calc(min(60rem, 100vh - 2rem) - 2rem - 2px);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 3.25rem 1.4rem 1.4rem;
+  overflow-y: auto;
+}
+
+.side h2 {
+  font-size: 1.6rem;
+}
+
+.side .bar {
+  justify-content: space-between;
+  margin: 0;
+}
+
+.scene-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 15rem;
+}
+
+.inscription {
+  color: var(--gold-text);
+}
+
+.icon-box {
+  position: relative;
+  max-width: calc((min(60rem, 100vh - 2rem) - 2rem - 2px) * 0.8187);
+  overflow: hidden;
+}
+
+.icon-box img {
+  width: 100%;
+  height: auto;
+}
+
+.scene,
+.lamp {
+  position: absolute;
+}
+
+.lamp {
+  pointer-events: none;
+}
+
+.scene.on,
+.lamp {
+  z-index: 1;
+  outline: 3px solid #f4c04e;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 200rem rgba(20, 14, 6, 0.45);
+}
+
+.scene:focus-visible {
+  z-index: 3;
+  outline: 3px solid #ffffff;
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  .scene:not(.on):hover {
+    outline: 2px solid #f4c04e;
+    outline-offset: -2px;
+  }
+}
+
+/* ---------- map ---------- */
+
+.map {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--sea);
+}
+
+/* a finger scrolls the page, two fingers move the map (map.js) */
+.map svg {
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.map.dragged,
+.map.dragged svg,
+.map.dragged .place {
+  cursor: grabbing;
+}
+
+.map-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: 80%;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--gold);
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.map-buttons {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+}
+
+.map-buttons .button {
+  width: 2.75rem;
+  padding: 0;
+  font-size: 1.4rem;
+}
+
+.map-buttons .button + .button {
+  margin-top: -1px;
+}
+
+/* the map is seen under a button that has nothing to do */
+.map-buttons .button:disabled {
+  border-color: var(--field);
+  opacity: 1;
+}
+
+.land,
+.lake,
+.river {
+  stroke: var(--coast);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.land {
+  fill: var(--land);
+}
+
+.lake {
+  fill: var(--sea);
+}
+
+.river {
+  fill: none;
+  stroke-width: 1.25;
+}
+
+.names text {
+  fill: var(--gray);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.names .sea {
+  fill: var(--c-blue);
+  font-size: 13px;
+}
+
+.place {
+  cursor: pointer;
+}
+
+.place text {
+  fill: var(--text);
+  stroke: var(--land);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 15px;
+}
+
+.place.on text {
+  font-size: 17px;
+}
+
+.place.faint {
+  opacity: 0.45;
+}
+
+.touch {
+  fill: transparent;
+}
+
+.spot {
+  fill: var(--surface);
+  stroke: var(--field);
+  stroke-width: 2;
+}
+
+.place.seen .spot,
+.place.on .spot {
+  fill: var(--gold);
+  stroke: var(--surface);
+}
+
+.place .ring {
+  fill: none;
+}
+
+.place.on .ring {
+  stroke: var(--gold);
+  stroke-width: 2.5;
+}
+
+.place:focus {
+  outline: none;
+}
+
+.place:focus-visible .touch {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.route {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+
+.route.now {
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.head {
+  fill: var(--c);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+/* the saints above the map */
+.strip {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+  padding: 0.2rem 0.2rem 0.6rem;
+  overflow-x: auto;
+}
+
+.strip button {
+  --face: 52px;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 6rem;
+  padding: 0.35rem 0.2rem;
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.strip button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold-light);
+}
+
+@media (hover: hover) {
+  .strip button:hover {
+    border-color: var(--gold);
+  }
+}
+
+.columns {
+  padding: 0;
+  list-style: none;
+  columns: 14rem;
+}
+
+/* ---------- timeline ---------- */
+
+.time {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* a bar that is always seen, and a hand when the line can be dragged */
+.time::-webkit-scrollbar {
+  height: 16px;
+  background: var(--box);
+}
+
+.time::-webkit-scrollbar-thumb {
+  border: 4px solid var(--box);
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.time.wide {
+  cursor: grab;
+}
+
+.time.dragged,
+.time.dragged .span {
+  cursor: grabbing;
+}
+
+.time-inner {
+  --row: 34px;
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+  min-width: 100%;
+  padding-bottom: 0.5rem;
+  background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-position: var(--tick-from, 0) 0;
+  background-size: var(--tick, 100px) 100%;
+}
+
+/* room after the end of the line, so that its last names can come out from under the open card */
+.time-inner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: var(--covered, 0);
+  height: 1px;
+}
+
+.axis {
+  position: relative;
+  height: 1.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.axis span {
+  position: absolute;
+  top: 0.3rem;
+  padding: 0 0.25rem;
+  background: var(--surface);
+  color: var(--gray);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  transform: translateX(-50%);
+}
+
+.lane {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+.lane:last-child {
+  border-bottom: 0;
+}
+
+/* the name, and under it what comes after it */
+.lane.two {
+  --row: 42px;
+}
+
+.lane-head {
+  position: sticky;
+  left: 0;
+  box-sizing: border-box;
+  display: inline-flex;
+  max-width: var(--seen, 100%); /* the visible part of the line, so that a long note wraps */
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.4rem 0.6rem 0;
+  background: var(--surface);
+}
+
+.lane-head h3 {
+  font-size: 1.2rem;
+}
+
+.more {
+  font-size: 0.875rem;
+}
+
+.lane-rows {
+  position: relative;
+  margin-block: 0.15rem 0.5rem;
+}
+
+.span {
+  position: absolute;
+  font-size: 0.9em;
+}
+
+.span .bar-text {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: 8px;
+  overflow: hidden;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.bar-text small {
+  color: var(--gray);
+  font-size: 0.87em;
+}
+
+.bar-text .tag {
+  color: var(--c-red);
+}
+
+.span .bar {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  display: block;
+  margin: 0;
+  border: 1.5px solid var(--c);
+  background: var(--t);
+}
+
+.span .bar.hatched {
+  background: repeating-linear-gradient(135deg, var(--t) 0 5px, transparent 5px 10px);
+}
+
+.span .bar.point {
+  top: 50%;
+  bottom: auto;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.focus .span:not(.near) {
+  opacity: 0.35;
+}
+
+.span.on .bar {
+  box-shadow: 0 0 0 2px var(--c);
+}
+
+.span.on .bar.point {
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--c);
+}
+
+.band {
+  position: absolute;
+  top: 1.9rem;
+  bottom: 0;
+  background: var(--gold-light);
+}
+
+@media (hover: hover) {
+  .span:hover .bar {
+    box-shadow: 0 0 0 1px var(--c);
+  }
+}
+
+@media (pointer: coarse) {
+  .time-inner {
+    --row: 44px;
+  }
+
+  .lane.two {
+    --row: 46px;
+  }
+
+  .span .bar:not(.point) {
+    top: 5px;
+    bottom: 5px;
+  }
+}
+
+/* the small one on the first page */
+.time-small svg,
+.wheel-small > svg,
+.wheel svg,
+.web-box svg {
+  display: block;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.tick {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.year {
+  fill: var(--gray);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.bit {
+  fill: var(--c);
+  opacity: 0.3;
+}
+
+.bit.near {
+  opacity: 0.75;
+}
+
+.stripe {
+  fill: transparent;
+}
+
+.stripe.on {
+  fill: var(--gold-light);
+}
+
+.day-dot {
+  fill: var(--c-gold);
+}
+
+.day-row.faint {
+  opacity: 0.3;
+}
+
+.time-small .name {
+  fill: var(--text);
+  stroke: var(--surface);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 15px;
+}
+
+.time-small .more-name {
+  fill: var(--gray);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+/* ---------- circle of connections ---------- */
+
+.circle {
+  position: relative;
+  min-height: 15rem;
+}
+
+/* they go aside when the card would cover them */
+.circle,
+.web-box,
+.wheel {
+  transition: transform 0.25s;
+}
+
+.circle > svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.circle .link {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.75;
+  opacity: 0.65;
+}
+
+.web {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1;
+  opacity: 0.22;
+}
+
+.circle.lit .link {
+  opacity: 0.25;
+}
+
+.circle.lit .web {
+  opacity: 0.08;
+}
+
+.circle .link.on {
+  stroke-width: 3.5;
+  opacity: 1;
+}
+
+.circle .web.on {
+  stroke-width: 2;
+  opacity: 0.9;
+}
+
+.people {
+  position: absolute;
+  inset: 0;
+}
+
+.person {
+  --face: 40px;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  line-height: 1.15;
+  transform: translateY(-50%);
+}
+
+.person .hidden-text,
+.span .hidden-text {
+  left: 0;
+}
+
+.person.right {
+  margin-left: calc(var(--face) / -2);
+}
+
+.person.left {
+  flex-direction: row-reverse;
+  margin-right: calc(var(--face) / -2);
+  text-align: right;
+}
+
+/* those with their own page; heretics, persecutors and others are gray */
+.person.page .who {
+  color: var(--gold-text);
+}
+
+.person.against .who,
+.person.other .who {
+  color: var(--gray);
+}
+
+.person.on .who {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* what the connection is */
+.who small {
+  display: block;
+  color: var(--gray);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+.person.centre {
+  --face: 112px;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+
+.centre .who {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  padding: 0 0.4rem;
+  background: var(--background);
+  font-size: 1.1rem;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.kind {
+  position: absolute;
+  color: var(--gray);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transform: translateY(-40%);
+}
+
+.small .person {
+  --face: 30px;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+}
+
+/* a long word may use the margin of the page; it is broken only when that is not enough */
+.small .who {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* on a phone there is no room for it; it stands in the card */
+.small .who small {
+  display: none;
+}
+
+.small .person.centre {
+  --face: 72px;
+}
+
+/* one word per line, so that the name does not cover the circles beside it */
+.small .centre .who {
+  width: min-content;
+  padding: 0 2px;
+  font-size: 0.875rem;
+  overflow-wrap: normal;
+  white-space: normal;
+}
+
+@media (hover: hover) {
+  .person:hover .who {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* everyone together */
+.rim-line {
+  fill: none;
+  stroke: var(--line);
+}
+
+.chord {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.5;
+  opacity: 0.5;
+}
+
+.lit .chord {
+  opacity: 0.07;
+}
+
+.lit .chord.on {
+  stroke-width: 2.5;
+  opacity: 1;
+}
+
+.rim {
+  cursor: pointer;
+}
+
+.rim circle {
+  fill: var(--field);
+}
+
+.rim text {
+  fill: var(--gray);
+}
+
+.rim.saint circle {
+  fill: var(--gold);
+}
+
+.rim.saint text {
+  fill: var(--text);
+}
+
+.rim.against circle {
+  fill: var(--c-red);
+}
+
+.lit .rim:not(.on) {
+  opacity: 0.35;
+}
+
+.rim:focus {
+  outline: none;
+}
+
+.rim:focus-visible circle {
+  stroke: var(--text);
+  stroke-width: 3;
+}
+
+/* ---------- calendar ---------- */
+
+.stepper,
+.switch {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.switch {
+  min-width: 0;
+}
+
+.switch.wrap {
+  flex-wrap: wrap;
+  row-gap: 0.3rem;
+}
+
+.stepper .button {
+  width: 2.75rem;
+  padding: 0;
+  font-size: 1.3rem;
+}
+
+.stepper output {
+  display: grid;
+  place-items: center;
+  min-width: 7rem;
+  border-block: 1px solid var(--field);
+  background: var(--surface);
+}
+
+.switch label {
+  position: relative;
+  cursor: pointer;
+}
+
+.switch label + label {
+  margin-left: -1px;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.switch span {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--field);
+  background: var(--surface);
+}
+
+.switch span span {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.switch .short {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .switch.wrap span {
+    padding-inline: 0.7rem;
+  }
+
+  .switch.wrap span span {
+    padding: 0;
+  }
+
+  .switch .long {
+    display: none;
+  }
+
+  .switch .short {
+    display: inline;
+  }
+}
+
+.switch input:checked + span {
+  position: relative;
+  border-color: var(--gold);
+  background: linear-gradient(var(--gold-light), var(--gold-light)) var(--surface);
+}
+
+.switch input {
+  z-index: 1;
+}
+
+.switch input:focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.month-ring {
+  fill: none;
+  stroke: var(--box);
+  stroke-width: 30;
+}
+
+.inner-ring {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.month-line {
+  stroke: var(--field);
+  stroke-width: 1;
+}
+
+.guide {
+  fill: none;
+}
+
+.month {
+  fill: var(--text);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.wheel-small .month {
+  fill: var(--gray);
+  font-size: 13px;
+}
+
+.fast {
+  fill: none;
+  stroke: var(--c-violet);
+  stroke-width: 9;
+  cursor: pointer;
+}
+
+.fast.thin {
+  stroke-width: 6;
+}
+
+.fast.on {
+  stroke-width: 15;
+}
+
+.fast:focus-visible {
+  outline: none;
+  stroke: var(--text);
+}
+
+.hand {
+  fill: none;
+  stroke: var(--gold-light);
+  stroke-width: 16;
+}
+
+.hand.thin {
+  stroke-width: 10;
+}
+
+.today {
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.day-mark text {
+  fill: var(--gray);
+  font-size: 14px;
+}
+
+.day-mark.own-day text {
+  fill: var(--text);
+}
+
+.day-mark .when,
+.wheel-names .when {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.day-mark.on text {
+  fill: var(--gold-text);
+  text-decoration: underline;
+}
+
+.day-mark.on .mark {
+  fill: var(--c-gold);
+}
+
+.day-mark.faint,
+.wheel-names .faint {
+  opacity: 0.35;
+}
+
+.wheel-names {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  columns: 9.5rem;
+  column-gap: 1rem;
+  font-size: 0.9375rem;
+}
+
+.wheel-names li {
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+  padding-block: 0.12rem;
+  color: var(--gray);
+  break-inside: avoid;
+}
+
+.wheel-names .own-day {
+  color: var(--text);
+}
+
+.wheel-names svg {
+  flex: none;
+  margin: 0;
+  transform: translateY(2px);
+}
+
+.needle {
+  stroke: var(--gold);
+  stroke-width: 2.5;
+}
+
+.needle-head {
+  fill: var(--gold);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.day-number {
+  fill: var(--gold);
+  font-family: "Old", serif;
+  font-size: 40px;
+}
+
+.day-month {
+  fill: var(--gray);
+  font-size: 15px;
+}
+
+.feast {
+  cursor: pointer;
+}
+
+.feast:focus {
+  outline: none;
+}
+
+.feast:focus-visible .ring {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.feast .ring {
+  fill: none;
+}
+
+.mark {
+  stroke: var(--background);
+  stroke-width: 2;
+}
+
+.wheel-small .mark {
+  stroke-width: 0;
+}
+
+.wheel-small .mark.s,
+.wheel-names .mark.s {
+  stroke-width: 2;
+}
+
+.mark.g {
+  fill: var(--c-gold);
+}
+
+.mark.b {
+  fill: var(--c-blue);
+}
+
+.mark.s {
+  fill: var(--surface);
+  stroke: var(--c-gold);
+  stroke-width: 2.5;
+}
+
+.mark.o {
+  fill: var(--c-gray);
+}
+
+.cross {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.75;
+}
+
+.leader {
+  fill: none;
+  stroke: var(--field);
+  stroke-width: 1;
+}
+
+.feast-name {
+  fill: var(--text);
+  font-size: 14px;
+}
+
+.feast-name.great {
+  fill: var(--gold-text);
+  font-size: 16px;
+}
+
+.feast.on .ring {
+  stroke: var(--gold);
+  stroke-width: 2.5;
+}
+
+.feast.on .leader {
+  stroke: var(--gold);
+}
+
+.feast.on .feast-name {
+  text-decoration: underline;
+}
+
+@media (hover: hover) {
+  .feast:hover .feast-name {
+    fill: var(--gold-text);
+  }
+
+  .feast:hover .ring {
+    stroke: var(--gold);
+    stroke-width: 2;
+  }
+}
+
+.middle {
+  fill: var(--text);
+  font-size: 16px;
+}
+
+.middle-name {
+  fill: var(--gold-text);
+  font-family: "Old", serif;
+  font-size: 24px;
+}
+
+.bar > .said.centre-text {
+  flex-basis: 20rem;
+  justify-content: center;
+  min-height: 5.5rem;
+  padding: 0;
+}
+
+.dates-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 24rem;
+}
+
+.dates-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  break-inside: avoid;
+}
+
+.dates-list .dates {
+  min-width: 8.5rem;
+  font-size: 0.9375rem;
+}
+
+/* a month of the wheel can be pressed */
+.month-area {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 30;
+  pointer-events: stroke;
+}
+
+.month-press {
+  cursor: pointer;
+}
+
+.month-press:focus {
+  outline: none;
+}
+
+.month-press:focus-visible .month-area {
+  stroke: var(--gold-light);
+}
+
+@media (hover: hover) {
+  .month-press:hover .month-area {
+    stroke: var(--gold-light);
+  }
+}
+
+/* and it opens as an ordinary calendar */
+.month-sheet {
+  margin-top: 1.4rem;
+}
+
+.month-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* the letters of the old font stand high in their line */
+.month-head h2 {
+  min-width: 15rem;
+  padding-top: 0.3em;
+  line-height: 1;
+  text-align: center;
+}
+
+.month-head button {
+  width: 2.75rem;
+  padding: 0;
+  font-size: 1.3rem;
+}
+
+.month-head .whole {
+  margin-left: auto;
+}
+
+.month-week,
+.month-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.month-week {
+  margin-top: 0.8rem;
+  color: var(--gray);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+}
+
+.month-week > span {
+  padding: 0.25rem 0.6rem;
+}
+
+.month-week .short {
+  display: none;
+}
+
+.month-days {
+  margin: 0;
+  padding: 0;
+  border: solid var(--line);
+  border-width: 1px 0 0 1px;
+  list-style: none;
+}
+
+.month-day {
+  display: flex;
+  flex-direction: column;
+  min-height: 6.6rem;
+  padding: 0.35rem 0.6rem 0.5rem;
+  border: solid var(--line);
+  border-width: 0 1px 1px 0;
+  background: var(--surface);
+}
+
+.month-day.in-fast {
+  background: linear-gradient(var(--t-violet), var(--t-violet)) var(--surface);
+}
+
+.month-day.today {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+.month-sheet .date {
+  align-self: flex-start;
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+}
+
+.month-sheet .date small {
+  margin-left: 0.4rem;
+  color: var(--gray);
+  font-weight: 400;
+}
+
+.month-sheet .red .date {
+  color: var(--c-red);
+}
+
+.in-day {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+.day-link {
+  display: flex;
+  gap: 0.35rem;
+}
+
+button.day-link {
+  color: var(--gold-text);
+}
+
+.day-link svg {
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+.day-link .mark {
+  stroke-width: 0;
+}
+
+.day-link.great,
+button.day-link.great {
+  color: var(--c-red);
+}
+
+.dots {
+  display: none;
+}
+
+.month-list {
+  display: none;
+}
+
+.month-sheet .legend {
+  margin-top: 0.8rem;
+}
+
+.month-sheet .legend .link {
+  padding-block: 0;
+}
+
+.legend .in-fast {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1px solid var(--c-violet);
+  background: var(--t-violet);
+}
+
+@media (hover: hover) {
+  button.day-link:hover span,
+  .month-sheet a.date:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* ---------- about ---------- */
+
+.about {
+  max-width: 46rem;
+}
+
+.about section {
+  margin-top: 2rem;
+}
+
+.about section:first-child {
+  margin-top: 0;
+}
+
+.about p + p {
+  margin-top: 0.7rem;
+}
+
+.about ol,
+.about ul {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.about li {
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 899px) {
+  .preview.half {
+    grid-column: span 12;
+  }
+
+  /* the map, under it the chosen event with arrows, and then the list */
+  .life {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .life > * {
+    display: contents;
+  }
+
+  /* a dot for every feast or saint; the names are in the list below */
+  .month-week {
+    text-align: center;
+  }
+
+  .month-week > span {
+    padding-inline: 0;
+  }
+
+  .month-week .long,
+  .month-day .in-day {
+    display: none;
+  }
+
+  .month-week .short {
+    display: inline;
+  }
+
+  .month-day {
+    align-items: center;
+    min-height: 3.4rem;
+    padding: 0.3rem 0.1rem;
+  }
+
+  .month-day .date {
+    align-self: center;
+  }
+
+  .month-day .date small {
+    display: none;
+  }
+
+  .dots {
+    display: flex;
+    gap: 3px;
+    margin-top: 0.3rem;
+  }
+
+  .dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .dots .great {
+    background: var(--c-red);
+  }
+
+  .month-list {
+    display: block;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .month-list li {
+    display: grid;
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+    align-items: start;
+    padding-block: 0.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .month-list .date {
+    padding-block: 0.45rem;
+    font-size: 1.1rem;
+  }
+
+  .month-list .date small {
+    display: block;
+    margin: 0;
+    font-size: 0.8125rem;
+  }
+
+  .month-list .in-day {
+    font-size: 1.0625rem;
+  }
+
+  .month-list .day-link {
+    min-height: 2.5rem;
+    align-items: center;
+  }
+
+  .month-list .day-link svg {
+    margin-top: 0;
+  }
+
+  .life-now .map {
+    order: 1;
+    height: 38vh;
+    min-height: 13rem;
+    margin-top: 0.8rem;
+    margin-inline: -1.25rem;
+    border-inline: 0;
+  }
+
+  .life-steps {
+    display: flex;
+    order: 2;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.6rem;
+  }
+
+  .life-steps .button {
+    width: 4.5rem;
+    font-size: 1.4rem;
+  }
+
+  .details {
+    order: 3;
+    height: auto;
+    min-height: 13rem;
+    margin-top: 0.6rem;
+  }
+
+  .life-ways {
+    order: 4;
+    margin-top: 0.7rem;
+  }
+
+  .life-years {
+    order: 5;
+    margin-top: 1.4rem;
+  }
+
+  .events {
+    order: 6;
+    overflow: visible;
+    border: 0;
+    padding-inline: 0;
+  }
+
+  #card {
+    top: auto;
+    left: 0;
+    width: auto;
+    max-height: 60vh;
+    border-width: 1px 0 0;
+    border-top: 1px solid var(--gold);
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.18);
+    transform: translateY(105%);
+  }
+
+  #card.open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #card-body {
+    width: 100%;
+    max-width: 46rem;
+    height: auto;
+    max-height: 60vh;
+    margin-inline: auto;
+  }
+
+  .viewer {
+    height: calc(100vh - 2rem);
+  }
+
+  .viewer[open] {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .viewer .close {
+    position: sticky;
+    float: right;
+    margin: 0;
+  }
+
+  .large > img {
+    max-height: 70vh;
+  }
+
+  .side {
+    padding: 1rem 1.1rem 1.4rem;
+    overflow: visible;
+  }
+
+  .scene-text {
+    min-height: 11rem;
+  }
+}
+
+@media (max-width: 599px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  .top,
+  nav > div,
+  main {
+    padding-inline: 1rem;
+  }
+
+  .top {
+    padding-block: 0.8rem 0.4rem;
+  }
+
+  .cross-sign {
+    width: 42px;
+    height: 42px;
+  }
+
+  .site {
+    font-size: 2rem;
+  }
+
+  .under {
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  .top {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .draft {
+    margin-left: auto;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  nav > div {
+    gap: 1.25rem;
+  }
+
+  main {
+    padding-top: 1rem;
+  }
+
+  section {
+    margin-top: 2.25rem;
+  }
+
+  .day-bar {
+    gap: 0.5rem;
+  }
+
+  .day-now h1 {
+    font-size: clamp(1.1rem, 5.4vw, 1.6rem);
+  }
+
+  .day {
+    gap: 0.4rem;
+    padding-inline: 0.45rem;
+  }
+
+  .today-about h2 {
+    font-size: 2rem;
+  }
+
+  /* several: only the names and the years */
+  .day-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 0.4rem;
+  }
+
+  .day-list li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .day-entry {
+    min-height: 3.25rem;
+    padding: 0.55rem 0.2rem;
+  }
+
+  .day-entry .face {
+    display: none;
+  }
+
+  .day-name {
+    font-size: 1.0625rem;
+  }
+
+  .day-step {
+    padding-inline: 0.6rem;
+  }
+
+  .day-step .long {
+    display: none;
+  }
+
+  .day-step .short {
+    display: inline;
+  }
+
+  .today-main {
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .today-icon {
+    width: min(15rem, 75%);
+    margin-inline: auto;
+  }
+
+  .story-head {
+    display: block;
+  }
+
+  .story-icon {
+    float: right;
+    width: 38%;
+    margin: 0 0 0.6rem 1rem;
+  }
+
+  .story-about {
+    display: block;
+    max-width: none;
+  }
+
+  .story-about > * + * {
+    margin-top: 0.6rem;
+  }
+
+  .story-about h1 {
+    margin-bottom: 0;
+  }
+
+  .story-about > .row {
+    clear: both;
+    padding-top: 0.2rem;
+  }
+
+  .life-now .map {
+    margin-inline: -1rem;
+  }
+
+  .details {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .event {
+    --when: 5.2rem;
+  }
+
+  .event .when {
+    font-size: 0.8125rem;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  .tile-picture {
+    height: 11rem;
+  }
+
+  .name-rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .name-row {
+    padding-inline: 0.2rem;
+  }
+
+  .month-head h2 {
+    flex: 1;
+    min-width: 0;
+    font-size: 1.5rem;
+  }
+
+  .month-head {
+    flex-wrap: wrap;
+  }
+
+  .month-head .whole {
+    flex-basis: 100%;
+  }
+
+  .button {
+    padding-inline: 0.7rem;
+  }
+
+  .bar {
+    gap: 0.5rem;
+  }
+
+  .preview {
+    padding: 0.8rem;
+  }
+
+  .bar > .said.centre-text {
+    flex-basis: 100%;
+    order: -1;
+  }
+
+  .dates-list li {
+    display: block;
+    padding-block: 0.15rem;
+  }
+
+  .dates-list .dates {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ---------- small phones ---------- */
+
+@media (max-width: 379px) {
+  .day-bar {
+    gap: 0.35rem;
+  }
+
+  .day-step {
+    padding-inline: 0.4rem;
+  }
+}
+
+/* ---------- the works of the saints ---------- */
+
+.own-works {
+  margin-top: 1.5rem;
+}
+.own-works .life-bar {
+  margin-bottom: 0.75rem;
+}
+.own-works h3 {
+  margin: 1.25rem 0 0.5rem;
+  color: var(--gold-text);
+}
+.works {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.work-sign {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: var(--gold-text);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.work-title,
+.work .own {
+  display: block;
+}
+.work-title {
+  line-height: 1.25;
+}
+.work .own {
+  margin-top: 0.15rem;
+  line-height: 1.3;
+}
+@media (hover: hover) {
+  .work:hover {
+    border-color: var(--gold);
+  }
+  .work:hover .work-title {
+    color: var(--gold-text);
+  }
+}
+.work-kind {
+  margin-bottom: 0.5rem;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.work-kind .work-sign {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.book-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.book-pages > span {
+  width: 4.5rem;
+  height: 6.25rem;
+  border: 1px dashed var(--gray);
+  background: repeating-linear-gradient(var(--box) 0 0.45rem, var(--line) 0.45rem 0.5rem) content-box;
+  padding: 0.6rem 0.5rem;
+}
+.book-pages p {
+  width: 100%;
+  margin: 0;
+}
+
+/* a heresy and its answers: a red stem with a branch to every work */
+.views {
+  margin-bottom: 1.5rem;
+}
+.views [aria-current],
+.tags [aria-current] {
+  border-color: var(--gold);
+  color: var(--gold-text);
+}
+.tags {
+  margin-bottom: 1.5rem;
+}
+.answer {
+  --stem: var(--c-red);
+  display: grid;
+  grid-template-columns: 17rem 1fr;
+  gap: 0 2.5rem;
+  margin: 0 0 2rem;
+}
+.answer.pagan {
+  --stem: var(--c-gray);
+}
+.answer.author {
+  --stem: var(--gold);
+}
+.answer.old {
+  --stem: var(--c-green);
+  grid-template-columns: 26rem 1fr;
+}
+.answer.old h2 {
+  color: var(--c-green);
+}
+.old-book {
+  color: var(--c-green);
+}
+.old-text {
+  margin: 0 0 0.5rem;
+}
+.old-text + .chip {
+  margin-top: 0.25rem;
+}
+a.work {
+  text-decoration: none;
+}
+.work .face {
+  --size: 2.25rem;
+}
+.asked {
+  position: relative;
+  align-self: center;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--stem);
+}
+.asked h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.answer:not(.pagan, .author, .old) h2 {
+  color: var(--c-red);
+}
+.asked h2 .link {
+  font: inherit;
+  color: var(--c-red);
+  text-align: left;
+}
+.asked p {
+  margin: 0.35rem 0 0;
+  line-height: 1.4;
+}
+.asked::after {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 1.25rem;
+  border-top: 2px solid var(--stem);
+  content: "";
+}
+.answer .works {
+  position: relative;
+  align-self: center;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+.answer .works::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1.25rem;
+  border-left: 2px solid var(--stem);
+  content: "";
+}
+.author-name {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  color: var(--gold-text);
+  text-decoration: none;
+}
+@media (max-width: 899px) {
+  .answer,
+  .answer.old {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .asked::after {
+    display: none;
+  }
+  .answer .works {
+    margin-left: 1rem;
+  }
+  .answer .works::before {
+    top: -0.75rem;
+    left: -0.6rem;
+  }
+}

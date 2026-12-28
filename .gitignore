@@ -1,0 +1,7 @@
+# the PDFs of the volumes (626 MB)
+/books/
+
+# a copy and the pictures of every version of the sketch
+/versions/
+
+.DS_Store
