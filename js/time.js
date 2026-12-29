@@ -57,6 +57,7 @@
     let base = saint || null; // who is lit when no card is open
     let selected = base;
     let only = Boolean(saint);
+    let onlyBefore = only; // what was shown before the line was moved away from the saint
     let theme = "all";
     let zoom = 1;
     let fit = 1;
@@ -68,7 +69,20 @@
       first = Math.floor((Math.min(...close.map(({ from }) => from)) - 8) / 10) * 10;
       end = Math.ceil((Math.max(...close.map(({ to }) => to)) + 18) / 10) * 10;
     }
-    const zooms = saint ? [1, 1.6, 2.5] : [1, 1.8, 3.2, 5.5, 9, 14, 21];
+    // On the page of a saint zoom 1 shows the years of the saint; farther away are the epoch and the whole history
+    const ownYears = [first, end];
+    const span = end - first;
+    const views = new Map(); // zoom → the years that fill the width
+    if (saint) {
+      const whole = [Math.min(FIRST, first), Math.max(END, end)];
+      const half = Math.sqrt(span * (whole[1] - whole[0])) / 2;
+      const centre = (first + end) / 2;
+      const epoch = [Math.max(whole[0], Math.floor((centre - half) / 10) * 10), Math.min(whole[1], Math.ceil((centre + half) / 10) * 10)];
+      const names = ([from, to]) => lanes.flatMap(({ ids }) => ids).filter((id) => dataOf(id).from <= to && dataOf(id).to >= from).length;
+      views.set(span / (whole[1] - whole[0]), whole);
+      if (names(epoch) > names(ownYears)) views.set(span / (epoch[1] - epoch[0]), epoch);
+    }
+    const zooms = saint ? [...views.keys(), 1, 1.6, 2.5] : [1, 1.8, 3.2, 5.5, 9, 14, 21];
 
     const band = el("div", { class: "band", hidden: true });
     const inner = el("div", { class: "time-inner" }, band);
@@ -136,14 +150,15 @@
       box.style.setProperty("--tick-from", `${x(Math.ceil(first / step) * step)}px`);
 
       const allow = allowed();
+      let more = false; // is there anything that comes out only nearer
       long = [];
       const around = selected ? near.get(selected) : null;
       const value = (id) => weight(id) + (id === selected ? 1e6 : 0) + (around?.has(id) ? 1e4 : 0) + (themes[theme].ids?.includes(id) ? 1e5 : 0);
 
-      for (const { lane, rows, more, node } of laneNodes) {
+      for (const { lane, rows, more: note, node } of laneNodes) {
         const rowHeight = parseFloat(getComputedStyle(node).getPropertyValue("--row")) || 34;
         const ids = lane.ids.filter((id) => (!allow || allow.has(id)) && dataOf(id).to >= first && dataOf(id).from <= end);
-        const limit = only || zoom === zooms[zooms.length - 1] ? Infinity : Math.round(lane.rows * (1 + (zoom - 1) * 0.35));
+        const limit = only || zoom === zooms[zooms.length - 1] ? Infinity : Math.round(lane.rows * (1 + (Math.max(zoom, 1) - 1) * 0.35));
 
         // 1. the most important first, as long as there is room for them
         const taken = [];
@@ -197,9 +212,12 @@
         rows.style.height = `${ends.length * rowHeight}px`;
         const hidden = ids.length - chosen.length;
         const undated = (lane.undated || []).filter((id) => (!allow || allow.has(id)) && (!saint || works[id].by === saint)).length;
-        more.textContent = [hidden && `още ${hidden}, ${hidden === 1 ? lane.seen : "видими"} при приближаване`, undated && `${SYN.count(undated, "творба е", "творби са")} без известна година`].filter(Boolean).join(" · ");
+        if (hidden || ends.length > 1) more = true;
+        note.textContent = [hidden && `още ${hidden}, ${hidden === 1 ? lane.seen : "видими"} при приближаване`, undated && `${SYN.count(undated, "творба е", "творби са")} без известна година`].filter(Boolean).join(" · ");
         node.hidden = !ids.length && !undated;
       }
+      larger.disabled = zoom === zooms[zooms.length - 1] || (zoom >= 1 && !more);
+      smaller.disabled = zoom === zooms[0];
       light();
       follow();
     };
@@ -361,14 +379,18 @@
     function setZoom(index, year) {
       const chosen = selected && dataOf(selected);
       const centre = year ?? (chosen ? (chosen.from + chosen.to) / 2 : (scroller.scrollLeft + scroller.clientWidth / 2) / scale() + first);
+      const was = zoom;
       zoom = zooms[Math.max(0, Math.min(zooms.length - 1, index))];
-      larger.disabled = zoom === zooms[zooms.length - 1];
-      smaller.disabled = zoom === zooms[0];
-      layout();
+      [first, end] = views.get(zoom) || ownYears;
+      // far from the years of the saint the others show what time it is
+      if (zoom < 1 && was >= 1) onlyBefore = only;
+      const mode = zoom < 1 && was >= 1 ? false : zoom >= 1 && was < 1 ? onlyBefore : only;
+      if (mode === only) layout();
+      else setOnly(mode);
       middle(centre);
     }
     // The whole line has few names, so it opens nearer: about 110 pixels for a century, on a phone a sixth of the width
-    const start = () => (saint ? 0 : Math.max(0, zooms.findIndex((value) => value * fit * 100 >= Math.min(110, scroller.clientWidth / 6))));
+    const start = () => (saint ? zooms.indexOf(1) : Math.max(0, zooms.findIndex((value) => value * fit * 100 >= Math.min(110, scroller.clientWidth / 6))));
     smaller.disabled = true;
     switches.forEach((input) => (input.disabled = !selected));
 
@@ -386,7 +408,7 @@
 
     SYN.onWidth(scroller, (width) => {
       const before = fit;
-      fit = width / (end - first);
+      fit = width / span;
       if (before === 1) setZoom(start(), first);
       else layout();
     });
