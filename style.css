@@ -1804,10 +1804,46 @@ button.day-entry .day-name {
 
 /* ---------- timeline ---------- */
 
+.time-box {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* the years stay in sight while the page is scrolled */
+.time-years {
+  position: sticky;
+  z-index: 2;
+  top: var(--nav);
+  overflow: hidden;
+  overflow: clip; /* the search of the browser would move a hidden part away from its lines */
+  border: 1px solid var(--line);
+  background: var(--surface);
+  touch-action: pan-y;
+}
+
 .time {
   overflow-x: auto;
   border: 1px solid var(--line);
+  border-top: 0;
   background: var(--surface);
+}
+
+/* what the keyboard comes to does not stay under the years */
+.time,
+.span {
+  scroll-margin-top: 2rem;
+}
+
+/* the frame of the keyboard goes around the years too */
+@supports selector(:has(*)) {
+  .time:focus-visible {
+    outline: none;
+  }
+
+  .time-box:has(> .time:focus-visible) {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
 }
 
 /* a bar that is always seen, and a hand when the line can be dragged */
@@ -1822,25 +1858,27 @@ button.day-entry .day-name {
   background: var(--field);
 }
 
-.time.wide {
+.time-box.wide {
   cursor: grab;
 }
 
-.time.dragged,
-.time.dragged .span {
+.time-box.dragged,
+.time-box.dragged .span {
   cursor: grabbing;
+}
+
+.axis,
+.time-inner {
+  position: relative;
+  background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-position: var(--tick-from, 0) 0;
+  background-size: var(--tick, 100px) 100%;
 }
 
 .time-inner {
   --row: 34px;
-  user-select: none;
-  -webkit-user-select: none;
-  position: relative;
   min-width: 100%;
   padding-bottom: 0.5rem;
-  background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-position: var(--tick-from, 0) 0;
-  background-size: var(--tick, 100px) 100%;
 }
 
 /* room after the end of the line, so that its last names can come out from under the open card */
@@ -1854,9 +1892,7 @@ button.day-entry .day-name {
 }
 
 .axis {
-  position: relative;
   height: 1.9rem;
-  border-bottom: 1px solid var(--line);
 }
 
 .axis span {
@@ -1973,7 +2009,7 @@ button.day-entry .day-name {
 
 .band {
   position: absolute;
-  top: 1.9rem;
+  top: 0;
   bottom: 0;
   background: var(--gold-light);
 }

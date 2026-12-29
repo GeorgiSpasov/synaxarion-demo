@@ -71,9 +71,13 @@
     const zooms = saint ? [1, 1.6, 2.5] : [1, 1.8, 3.2, 5.5, 9, 14, 21];
 
     const band = el("div", { class: "band", hidden: true });
-    const axis = el("div", { class: "axis", "aria-hidden": "true" });
-    const inner = el("div", { class: "time-inner" }, band, axis);
+    const inner = el("div", { class: "time-inner" }, band);
     const scroller = el("div", { class: "time", tabindex: "0", role: "group", "aria-label": "Времева линия" }, inner);
+    // The years stay under the menu while the page is scrolled. A sticky row cannot leave a part that scrolls sideways,
+    // so they stand before that part and follow it.
+    const axis = el("div", { class: "axis" });
+    const years = el("div", { class: "time-years", "aria-hidden": "true" }, axis);
+    const box = el("div", { class: "time-box" }, years, scroller);
     const said = el("div", { class: "said", "aria-live": "polite" });
 
     // ---------- elements, made once ----------
@@ -118,18 +122,18 @@
       const style = getComputedStyle(inner);
       const size = parseFloat(style.fontSize) * 0.9;
       const wide = Math.max(scroller.clientWidth, x(end));
-      inner.style.width = `${wide}px`;
+      inner.style.width = axis.style.width = `${wide}px`;
       // the card covers the right side; with some room after the line the last names can come out from under it
       const covered = selected && SYN.isCardOpen() ? SYN.covered(scroller) : 0;
       inner.style.setProperty("--covered", `${covered}px`);
-      scroller.classList.toggle("wide", wide > scroller.clientWidth + 1);
+      box.classList.toggle("wide", wide > scroller.clientWidth + 1);
       inner.style.setProperty("--seen", `${scroller.clientWidth}px`);
 
       const step = [5, 10, 20, 25, 50, 100, 200].find((years) => years * scale() >= 56) || 200;
       axis.replaceChildren();
       for (let year = Math.ceil(first / step) * step; year < end; year += step) if (x(year) > 14 && x(year) < wide - 20) axis.append(el("span", { style: { left: `${x(year)}px` } }, String(year)));
-      inner.style.setProperty("--tick", `${step * scale()}px`);
-      inner.style.setProperty("--tick-from", `${x(Math.ceil(first / step) * step)}px`);
+      box.style.setProperty("--tick", `${step * scale()}px`);
+      box.style.setProperty("--tick-from", `${x(Math.ceil(first / step) * step)}px`);
 
       const allow = allowed();
       long = [];
@@ -197,7 +201,7 @@
         node.hidden = !ids.length && !undated;
       }
       light();
-      keepNames();
+      follow();
     };
     // The name of a long bar that begins before the visible part stays at its left edge
     let long = [];
@@ -207,7 +211,11 @@
         text.style.transform = by ? `translateX(${by}px)` : "";
       }
     };
-    scroller.addEventListener("scroll", keepNames, { passive: true });
+    const follow = () => {
+      axis.style.transform = `translateX(${-scroller.scrollLeft}px)`;
+      keepNames();
+    };
+    scroller.addEventListener("scroll", follow, { passive: true });
 
     // ---------- choosing ----------
 
@@ -261,7 +269,7 @@
     // The name whose card is open is lit. On the page of a saint the saint is lit again when the card is closed.
     SYN.onCard(scroller, (id) => select(items.has(id) ? id : base));
     // A press on an empty place leaves nothing lit
-    scroller.addEventListener("click", (event) => {
+    box.addEventListener("click", (event) => {
       if (saint || !selected || event.target.closest(".span")) return;
       base = null;
       select(null);
@@ -276,27 +284,37 @@
 
     // ---------- dragging ----------
 
-    // With the mouse the line is moved by dragging; fingers and trackpads scroll it by themselves
+    // With the mouse the line is moved by dragging; fingers and trackpads scroll it by themselves, but not over the years
     let drag = null;
-    scroller.addEventListener("pointerdown", (event) => {
+    box.addEventListener("pointerdown", (event) => {
       drag = null;
       const onBar = event.clientY > scroller.getBoundingClientRect().top + scroller.clientTop + scroller.clientHeight;
-      if (event.pointerType === "mouse" && event.button === 0 && !onBar && scroller.classList.contains("wide")) drag = { from: event.clientX, left: scroller.scrollLeft, moved: false };
+      const drags = event.pointerType === "mouse" ? event.button === 0 && !onBar : years.contains(event.target);
+      if (drags && box.classList.contains("wide")) drag = { from: event.clientX, left: scroller.scrollLeft, moved: false };
     });
-    scroller.addEventListener("pointermove", (event) => {
+    box.addEventListener("pointermove", (event) => {
       if (!drag || !(event.buttons & 1)) return;
       const by = event.clientX - drag.from;
       if (!drag.moved) {
         if (Math.abs(by) < 4) return;
         drag.moved = true;
-        scroller.setPointerCapture(event.pointerId);
-        scroller.classList.add("dragged");
+        box.setPointerCapture(event.pointerId);
+        box.classList.add("dragged");
       }
       scroller.scrollLeft = drag.left - by;
     });
-    for (const done of ["pointerup", "pointercancel"]) scroller.addEventListener(done, () => scroller.classList.remove("dragged"));
+    for (const done of ["pointerup", "pointercancel"]) box.addEventListener(done, () => box.classList.remove("dragged"));
+    years.addEventListener(
+      "wheel",
+      (event) => {
+        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+        event.preventDefault();
+        scroller.scrollLeft += event.deltaX;
+      },
+      { passive: false },
+    );
     // a drag that ends over a name does not choose it
-    scroller.addEventListener(
+    box.addEventListener(
       "click",
       (event) => {
         if (drag?.moved && event.detail) event.stopPropagation();
@@ -363,7 +381,7 @@
         return ids.length ? [el("h3", {}, lane.name), el("ul", {}, ids.map((id) => el("li", {}, el("button", { type: "button", class: "link", onclick: () => SYN.card(id) }, nameOf(id)), el("span", { class: "own" }, ` ${id in works ? `${SYN.nameIn(works[id].by)}, ` : ""}${yearsOf(id)}`))))] : null;
       }),
     );
-    root.append(el("div", { class: "bar start" }, saint ? null : themeChoice, onlyChoice, el("div", { class: "pair" }, smaller, larger)), scroller, said, listOf);
+    root.append(el("div", { class: "bar start" }, saint ? null : themeChoice, onlyChoice, el("div", { class: "pair" }, smaller, larger)), box, said, listOf);
     say();
 
     SYN.onWidth(scroller, (width) => {
